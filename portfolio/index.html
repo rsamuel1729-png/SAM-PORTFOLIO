@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Samuel R - Web Developer Portfolio. Interactive conversational chatbot portfolio showcasing projects, technical skills, and certifications.">
+  <title>Samuel R | Interactive Web Developer Portfolio</title>
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="index.css?v=1.1">
+</head>
+<body>
+
+  <!-- --- CANVAS BACKGROUND EFFECT --- -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- --- MAIN APPLAYOUT --- -->
+  <div class="app-layout">
+    
+    <!-- --- MOBILE NAVIGATION HEADER --- -->
+    <div class="mobile-header">
+      <div class="mobile-logo">
+        <a href="#" onclick="window.location.reload(); return false;">SAMUEL<span class="gradient-text">.R</span></a>
+      </div>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <!-- --- LEFT SIDEBAR (PROFILE CARD) --- -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top-wrapper">
+        <div class="sidebar-profile">
+          <div class="sidebar-photo-wrapper">
+            <img src="assets/photo.jpg" alt="Samuel R Profile Photo">
+            <span class="pulse-dot-online" title="Online Status"></span>
+          </div>
+          <h1 class="sidebar-name">Samuel <span class="gradient-text">R</span></h1>
+          <div class="sidebar-tagline">Web Developer</div>
+          
+          <div class="availability-badge">
+            <span class="radar-dot"></span>
+            Available for Opportunities
+          </div>
+        </div>
+
+        <nav class="sidebar-nav-container">
+          <div class="sidebar-nav-title">Quick Commands</div>
+          <ul class="sidebar-nav">
+            <li>
+              <button class="nav-item-btn" data-cmd="about">
+                <i class="fa-solid fa-user"></i> About Me
+              </button>
+            </li>
+            <li>
+              <button class="nav-item-btn" data-cmd="skills">
+                <i class="fa-solid fa-code"></i> Skills
+              </button>
+            </li>
+            <li>
+              <button class="nav-item-btn" data-cmd="projects">
+                <i class="fa-solid fa-laptop-code"></i> Projects
+              </button>
+            </li>
+            <li>
+              <button class="nav-item-btn" data-cmd="certifications">
+                <i class="fa-solid fa-certificate"></i> Certifications
+              </button>
+            </li>
+            <li>
+              <button class="nav-item-btn" data-cmd="resume">
+                <i class="fa-solid fa-file-pdf"></i> Resume Preview
+              </button>
+            </li>
+            <li>
+              <button class="nav-item-btn" data-cmd="contact">
+                <i class="fa-solid fa-paper-plane"></i> Contact Form
+              </button>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-socials">
+          <a href="https://linkedin.com/in/samuel-1207-r" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="LinkedIn" title="LinkedIn">
+            <i class="fa-brands fa-linkedin-in"></i>
+          </a>
+          <a href="mailto:samuelxxx1207@gmail.com" class="social-icon" aria-label="Email" title="Email">
+            <i class="fa-solid fa-envelope"></i>
+          </a>
+          <a href="https://github.com/rsamuel1729-png" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="GitHub" title="GitHub">
+            <i class="fa-brands fa-github"></i>
+          </a>
+          <a href="https://leetcode.com/u/Sam120707/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="LeetCode" title="LeetCode">
+            <i class="fa-solid fa-code"></i>
+          </a>
+        </div>
+        <div class="sidebar-copyright">
+          &copy; 2026 Samuel R.
+        </div>
+      </div>
+    </aside>
+
+    <!-- --- RIGHT CONTAINER / INTERACTIVE CHAT PORTFOLIO --- -->
+    <main class="chat-workspace">
+      <div class="chat-container">
+        
+        <!-- Chat Header -->
+        <header class="chat-header">
+          <div class="chat-header-info">
+            <div class="avatar-sm">SR</div>
+            <div>
+              <div class="chat-header-title">Samuel's Agent</div>
+              <div class="chat-header-status">
+                <span class="status-dot animate-pulse"></span> active now
+              </div>
+            </div>
+          </div>
+          <div class="chat-header-actions">
+            <button id="btn-open-palette" class="chat-action-btn" title="Search Commands (Ctrl+K)">
+              <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+            <button id="btn-toggle-sound" class="chat-action-btn" title="Toggle SoundEffects (Muted)">
+              <i class="fa-solid fa-volume-xmark"></i>
+            </button>
+            <button id="btn-reset-chat" class="chat-action-btn" title="Restart Conversation">
+              <i class="fa-solid fa-rotate-right"></i>
+            </button>
+          </div>
+        </header>
+
+        <!-- Message Thread -->
+        <div class="chat-messages-scroll" id="chat-messages-container">
+          <div class="chat-messages" id="chat-messages-list">
+            <!-- Messages are dynamically loaded here via JS -->
+          </div>
+          
+          <!-- Typing Indicator -->
+          <div class="typing-indicator-wrapper" id="typing-indicator">
+            <div class="avatar-sm">SR</div>
+            <div class="typing-bubble">
+              <div class="typing-dot"></div>
+              <div class="typing-dot"></div>
+              <div class="typing-dot"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Floating Scroll-to-Bottom Button -->
+        <button id="btn-scroll-bottom" class="scroll-bottom-btn" aria-label="Scroll to bottom" title="Scroll to bottom">
+          <i class="fa-solid fa-chevron-down"></i>
+        </button>
+
+        <!-- Suggestion Chips Row -->
+        <div class="suggestion-chips-container">
+          <div class="suggestion-chips" id="suggestion-chips-list">
+            <!-- Chips rendered dynamically here -->
+          </div>
+        </div>
+
+        <!-- Input Box Panel -->
+        <footer class="chat-input-area">
+          <form class="chat-input-form" id="chat-form">
+            <input type="text" id="chat-input" class="chat-input-field" placeholder="Ask about projects, skills, contact info..." autocomplete="off">
+            <button type="submit" class="chat-submit-btn" id="chat-send-btn" aria-label="Send Message">
+              <i class="fa-solid fa-paper-plane"></i>
+            </button>
+          </form>
+        </footer>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- --- FULLSCREEN LIGHTBOX MODAL --- -->
+  <div class="lightbox-modal" id="lightbox-modal">
+    <div class="lightbox-content">
+      <button class="lightbox-close" id="lightbox-close" aria-label="Close image popup">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <img src="" alt="Zoom View" class="lightbox-img" id="lightbox-img">
+    </div>
+  </div>
+
+  <!-- --- COMMAND PALETTE OVERLAY (Ctrl+K) --- -->
+  <div class="cmd-palette-overlay" id="cmd-palette">
+    <div class="cmd-palette-container">
+      <div class="cmd-palette-search">
+        <i class="fa-solid fa-magnifying-glass cmd-search-icon"></i>
+        <input type="text" id="cmd-search-input" placeholder="Type to search sections... (e.g. skills)" autocomplete="off">
+        <span class="cmd-esc-badge">ESC</span>
+      </div>
+      <div class="cmd-palette-results" id="cmd-palette-results">
+        <!-- Results rendered dynamically via JS -->
+      </div>
+      <div class="cmd-palette-footer">
+        <span>Use <i class="fa-solid fa-arrow-up"></i> <i class="fa-solid fa-arrow-down"></i> to navigate, <span class="kbd-kbd">Enter</span> to select.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- --- CONVERSATIONAL CONTENT TEMPLATES (Hidden in DOM, read by JS) --- -->
+  
+  <!-- Welcome Template -->
+  <template id="tpl-welcome">
+    <div class="welcome-card-inner">
+      <div class="hero-subtitle">Welcome to my space</div>
+      <h2 class="hero-title">Hi, I'm <span class="gradient-text">Samuel R</span></h2>
+      <div class="welcome-typewriter">I'm a <span class="text-gradient-subtle font-semibold" id="bot-typewriter">Web Developer</span><span class="typewriter-caret">|</span></div>
+      <p class="hero-description">
+        I am a B.E. Computer Science student and web developer from India. I specialize in building highly responsive, performance-driven web applications and clean developer architectures.
+      </p>
+      <div class="welcome-choices">
+        <p class="welcome-choices-prompt">Click the command chips below or type to explore my profile!</p>
+      </div>
+    </div>
+  </template>
+
+  <!-- About Me Template -->
+  <template id="tpl-about">
+    <div class="card-rich-content">
+      <div class="rich-header">
+        <i class="fa-solid fa-user-tie rich-header-icon color-purple"></i>
+        <div>
+          <h3 class="rich-title">About Samuel</h3>
+          <p class="rich-subtitle">Educational objective and academic records</p>
+        </div>
+      </div>
+      
+      <div class="about-desc">
+        <strong>My Objective:</strong> I am a motivated Web Developer with hands-on experience building responsive, performance-driven web applications using HTML5, CSS3, JavaScript, and Tailwind CSS.
+      </div>
+      <div class="about-desc">
+        Proficient in Figma-driven design workflows from wireframing through final deployment. I am seeking a developer role to contribute clean UI, optimize user flows, and master modern frontend tech.
+      </div>
+      
+      <div class="about-info-grid">
+        <div class="info-bubble">
+          <span class="info-lbl">Location</span>
+          <span class="info-val">Tirunelveli, TN, India</span>
+        </div>
+        <div class="info-bubble">
+          <span class="info-lbl">Languages</span>
+          <span class="info-val">English & Tamil</span>
+        </div>
+      </div>
+
+      <div class="timeline-section">
+        <h4 class="sub-section-title"><i class="fa-solid fa-graduation-cap"></i> Education</h4>
+        <div class="timeline-item">
+          <div class="timeline-marker"></div>
+          <div class="timeline-content">
+            <div class="timeline-title">B.E. Computer Science & Engineering</div>
+            <div class="timeline-inst">National Engineering College, Kovilpatti</div>
+            <div class="timeline-time">2024 - 2028 | Current CGPA: 8.23</div>
+            <p class="timeline-text">Data Structures & Algorithms, Object-Oriented Programming (Java, C++), Database Management Systems, Computer Networks.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="achievements-section">
+        <h4 class="sub-section-title"><i class="fa-solid fa-trophy"></i> Academic Achievements</h4>
+        <ul class="bullet-list">
+          <li><strong>TCS CodeVita:</strong> Round 1 Qualifier in algorithmic problem-solving contest.</li>
+          <li><strong>1,470+ Coding Challenges:</strong> Solved 1,400+ Skillrack problems and 70+ problems on LeetCode.</li>
+        </ul>
+      </div>
+    </div>
+  </template>
+
+  <template id="tpl-skills">
+    <div class="card-rich-content max-width-large">
+      <div class="rich-header">
+        <i class="fa-solid fa-code rich-header-icon color-cyan"></i>
+        <div>
+          <h3 class="rich-title">Technical Skills</h3>
+          <p class="rich-subtitle">Core stack, programming languages & tools</p>
+        </div>
+      </div>
+      
+      <div class="skills-grid-layout">
+        
+        <!-- Frontend Category -->
+        <div class="skills-category-card">
+          <h4 class="skills-cat-title">Frontend & Styling</h4>
+          
+          <div class="skill-progress-wrapper">
+            <div class="skill-info-row">
+              <div class="skill-name-icon">
+                <i class="fa-brands fa-html5 color-orange"></i> HTML5 / CSS3
+              </div>
+              <span class="skill-level-text color-cyan">Expert</span>
+            </div>
+            <div class="skill-track">
+              <div class="skill-bar" style="--percent: 95%;"></div>
+            </div>
+          </div>
+
+          <div class="skill-progress-wrapper">
+            <div class="skill-info-row">
+              <div class="skill-name-icon">
+                <i class="fa-brands fa-js color-yellow"></i> JavaScript (ES6+)
+              </div>
+              <span class="skill-level-text color-cyan">Advanced</span>
+            </div>
+            <div class="skill-track">
+              <div class="skill-bar" style="--percent: 88%;"></div>
+            </div>
+          </div>
+
+          <div class="skill-progress-wrapper">
+            <div class="skill-info-row">
+              <div class="skill-name-icon">
+                <i class="fa-solid fa-wind color-teal"></i> Tailwind CSS
+              </div>
+              <span class="skill-level-text color-cyan">Advanced</span>
+            </div>
+            <div class="skill-track">
+              <div class="skill-bar" style="--percent: 85%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Programming Languages -->
+        <div class="skills-category-card">
+          <h4 class="skills-cat-title">Programming</h4>
+          
+          <div class="skill-progress-wrapper">
+            <div class="skill-info-row">
+              <div class="skill-name-icon">
+                <i class="fa-brands fa-java color-red"></i> Java (OOP / Core)
+              </div>
+              <span class="skill-level-text color-purple">Intermediate</span>
+            </div>
+            <div class="skill-track">
+              <div class="skill-bar" style="--percent: 78%; --bar-glow: var(--accent-purple-glow); background: linear-gradient(90deg, var(--accent-purple) 0%, var(--accent-pink) 100%);"></div>
+            </div>
+          </div>
+
+          <div class="skill-progress-wrapper">
+            <div class="skill-info-row">
+              <div class="skill-name-icon">
+                <i class="fa-brands fa-python color-blue"></i> Python
+              </div>
+              <span class="skill-level-text color-purple">Intermediate</span>
+            </div>
+            <div class="skill-track">
+              <div class="skill-bar" style="--percent: 72%; --bar-glow: var(--accent-purple-glow); background: linear-gradient(90deg, var(--accent-purple) 0%, var(--accent-pink) 100%);"></div>
+            </div>
+          </div>
+
+          <div class="skill-progress-wrapper">
+            <div class="skill-info-row">
+              <div class="skill-name-icon">
+                <i class="fa-solid fa-terminal color-purple"></i> C++
+              </div>
+              <span class="skill-level-text color-purple">Intermediate</span>
+            </div>
+            <div class="skill-track">
+              <div class="skill-bar" style="--percent: 70%; --bar-glow: var(--accent-purple-glow); background: linear-gradient(90deg, var(--accent-purple) 0%, var(--accent-pink) 100%);"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tools & Workflows -->
+        <div class="skills-category-card">
+          <h4 class="skills-cat-title">Tools & Frameworks</h4>
+          
+          <div class="skill-progress-wrapper">
+            <div class="skill-info-row">
+              <div class="skill-name-icon">
+                <i class="fa-brands fa-git-alt color-orange"></i> Git & GitHub
+              </div>
+              <span class="skill-level-text color-cyan">Advanced</span>
+            </div>
+            <div class="skill-track">
+              <div class="skill-bar" style="--percent: 86%;"></div>
+            </div>
+          </div>
+
+          <div class="skill-progress-wrapper">
+            <div class="skill-info-row">
+              <div class="skill-name-icon">
+                <i class="fa-brands fa-figma color-pink"></i> Figma Design
+              </div>
+              <span class="skill-level-text color-cyan">Advanced</span>
+            </div>
+            <div class="skill-track">
+              <div class="skill-bar" style="--percent: 84%;"></div>
+            </div>
+          </div>
+
+          <div class="skill-progress-wrapper">
+            <div class="skill-info-row">
+              <div class="skill-name-icon">
+                <i class="fa-solid fa-laptop-code color-blue"></i> VS Code / IDEs
+              </div>
+              <span class="skill-level-text color-cyan">Expert</span>
+            </div>
+            <div class="skill-track">
+              <div class="skill-bar" style="--percent: 92%;"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </template>
+
+  <!-- Projects Template -->
+  <template id="tpl-projects">
+    <div class="card-rich-content max-width-large">
+      <div class="rich-header">
+        <i class="fa-solid fa-laptop-code rich-header-icon color-blue"></i>
+        <div>
+          <h3 class="rich-title">Featured Projects</h3>
+          <p class="rich-subtitle">Applications & software repositories</p>
+        </div>
+      </div>
+
+      <div class="projects-vertical-list">
+        
+        <!-- Project 1 -->
+        <div class="project-mini-card">
+          <div class="proj-badge">2024 &bull; Web App</div>
+          <h4 class="proj-name">Street Food Finder</h4>
+          <p class="proj-desc">A fully responsive 5-page web application featuring custom searches, interactive filters, and lightweight front-end logic. Optimized for performance and cross-browser alignment.</p>
+          <ul class="proj-bullet-list">
+            <li>Achieved sub-2s page load speed by minifying assets and deferring scripts (~35% optimization).</li>
+            <li>Designed complete wireframes and mockups in Figma, reducing design revisions by 40%.</li>
+            <li>Built intuitive food filters and tested layouts across major browsers.</li>
+          </ul>
+          <div class="proj-tags-list">
+            <span class="tag-badge">HTML5/CSS3</span>
+            <span class="tag-badge">JavaScript</span>
+            <span class="tag-badge">Figma</span>
+          </div>
+          <div class="proj-actions-row">
+            <a href="https://github.com/rsamuel1729-png/streetfoodfinder" target="_blank" rel="noopener noreferrer" class="proj-action-btn">
+              <i class="fa-brands fa-github"></i> Code
+            </a>
+            <a href="streetfoodfinder/index.html" target="_blank" rel="noopener noreferrer" class="proj-action-btn">
+              <i class="fa-solid fa-up-right-from-square"></i> Live Demo
+            </a>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="project-mini-card">
+          <div class="proj-badge">2024 &bull; Web App</div>
+          <h4 class="proj-name">Tour Booking Management System</h4>
+          <p class="proj-desc">A responsive multi-page booking system built from Figma layouts. Focused heavily on ease of navigation, semantic HTML, and high web accessibility.</p>
+          <ul class="proj-bullet-list">
+            <li>Optimized rendering to load core booking content in under 1.5s on 4G networks.</li>
+            <li>Reduced user checkout/booking flow from 6 steps to 3, boosting efficiency by ~50%.</li>
+            <li>Improved Lighthouse accessibility score from 74 to 91 using WCAG contrast ratios.</li>
+          </ul>
+          <div class="proj-tags-list">
+            <span class="tag-badge">HTML5/CSS3</span>
+            <span class="tag-badge">JavaScript</span>
+            <span class="tag-badge">Figma</span>
+          </div>
+          <div class="proj-actions-row">
+            <a href="https://github.com/rsamuel1729-png/tourbookingmanagementsystem" target="_blank" rel="noopener noreferrer" class="proj-action-btn">
+              <i class="fa-brands fa-github"></i> Code
+            </a>
+            <a href="tourbookingmanagementsystem/index.html" target="_blank" rel="noopener noreferrer" class="proj-action-btn">
+              <i class="fa-solid fa-up-right-from-square"></i> Live Demo
+            </a>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="project-mini-card">
+          <div class="proj-badge">2025 &bull; Backend</div>
+          <h4 class="proj-name">Secure File Management System</h4>
+          <p class="proj-desc">A secure file management application designed with a robust Spring Boot backend. Provides users with features for file upload, storage, access control, and file download.</p>
+          <ul class="proj-bullet-list">
+            <li>Designed secure endpoints with robust user authentication and authorization logic.</li>
+            <li>Structured clean architecture for local and cloud storage mappings.</li>
+            <li>Built a clean responsive interface to manage user folders and documents seamlessly.</li>
+          </ul>
+          <div class="proj-tags-list">
+            <span class="tag-badge">Spring Boot</span>
+            <span class="tag-badge">Java</span>
+            <span class="tag-badge">HTML5/CSS3</span>
+          </div>
+          <div class="proj-actions-row">
+            <a href="https://github.com/rsamuel1729-png/file-management-system-springboot" target="_blank" rel="noopener noreferrer" class="proj-action-btn">
+              <i class="fa-brands fa-github"></i> Code
+            </a>
+            <a href="https://file-management-system-springboot-production.up.railway.app/" target="_blank" rel="noopener noreferrer" class="proj-action-btn">
+              <i class="fa-solid fa-up-right-from-square"></i> Live Demo
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </template>
+
+  <!-- Street Food Finder Info Template -->
+  <template id="tpl-project-streetfood">
+    <div class="card-rich-content">
+      <div class="rich-header">
+        <i class="fa-solid fa-hamburger rich-header-icon color-orange"></i>
+        <div>
+          <h3 class="rich-title">Street Food Finder</h3>
+          <p class="rich-subtitle">Deep dive & technical specifications</p>
+        </div>
+      </div>
+      <div class="about-desc">
+        The <strong>Street Food Finder</strong> is a responsive web application designed to help users locate local food carts and street food stalls.
+      </div>
+      <div class="about-info-grid">
+        <div class="info-bubble">
+          <span class="info-lbl">Performance</span>
+          <span class="info-val">35% Load Speed Opt.</span>
+        </div>
+        <div class="info-bubble">
+          <span class="info-lbl">Lighthouse Performance</span>
+          <span class="info-val">96 Score</span>
+        </div>
+      </div>
+      <div class="achievements-section">
+        <h4 class="sub-section-title"><i class="fa-solid fa-gears"></i> Core Accomplishments</h4>
+        <ul class="bullet-list">
+          <li><strong>Assets Optimization:</strong> Achieved sub-2s initial page load speed on 4G networks by minifying JS/CSS files and lazy-loading non-critical images.</li>
+          <li><strong>UI Wireframing:</strong> Designed layouts in Figma, reducing UI revision time by 40% during development.</li>
+          <li><strong>Filtering Logic:</strong> Created dynamic pure JavaScript searches based on user distance, rating, and cuisine type.</li>
+        </ul>
+      </div>
+      <div class="proj-actions-row" style="margin-top: 15px;">
+        <a href="https://github.com/rsamuel1729-png/streetfoodfinder" target="_blank" rel="noopener noreferrer" class="proj-action-btn">
+          <i class="fa-brands fa-github"></i> Repository
+        </a>
+        <a href="streetfoodfinder/index.html" target="_blank" rel="noopener noreferrer" class="proj-action-btn">
+          <i class="fa-solid fa-up-right-from-square"></i> Live Demo
+        </a>
+      </div>
+    </div>
+  </template>
+
+  <!-- Tour Booking Info Template -->
+  <template id="tpl-project-tourbooking">
+    <div class="card-rich-content">
+      <div class="rich-header">
+        <i class="fa-solid fa-plane-departure rich-header-icon color-cyan"></i>
+        <div>
+          <h3 class="rich-title">Tour Booking Management System</h3>
+          <p class="rich-subtitle">Deep dive & technical specifications</p>
+        </div>
+      </div>
+      <div class="about-desc">
+        A multi-page bookings catalog system focusing on user accessibility, responsive design, and frictionless checkout processes.
+      </div>
+      <div class="about-info-grid">
+        <div class="info-bubble">
+          <span class="info-lbl">Accessibility</span>
+          <span class="info-val">91 Lighthouse Score</span>
+        </div>
+        <div class="info-bubble">
+          <span class="info-lbl">Checkout Flow</span>
+          <span class="info-val">50% Fewer Steps</span>
+        </div>
+      </div>
+      <div class="achievements-section">
+        <h4 class="sub-section-title"><i class="fa-solid fa-gears"></i> Core Accomplishments</h4>
+        <ul class="bullet-list">
+          <li><strong>WCAG Contrast Standards:</strong> Improved the overall accessibility score from 74 to 91 by tailoring high-contrast color palettes and adding semantic ARIA landmarks.</li>
+          <li><strong>Conversion Optimization:</strong> Redesigned user booking flows, reducing steps from 6 down to 3, which boosted checkout conversion metrics.</li>
+          <li><strong>Browser Compatibility:</strong> Verified cross-device styles across Chrome, Safari, Firefox, and Edge.</li>
+        </ul>
+      </div>
+      <div class="proj-actions-row" style="margin-top: 15px;">
+        <a href="https://github.com/rsamuel1729-png/tourbookingmanagementsystem" target="_blank" rel="noopener noreferrer" class="proj-action-btn">
+          <i class="fa-brands fa-github"></i> Repository
+        </a>
+        <a href="tourbookingmanagementsystem/index.html" target="_blank" rel="noopener noreferrer" class="proj-action-btn">
+          <i class="fa-solid fa-up-right-from-square"></i> Live Demo
+        </a>
+      </div>
+    </div>
+  </template>
+
+  <!-- Secure File Management Template -->
+  <template id="tpl-project-springboot">
+    <div class="card-rich-content">
+      <div class="rich-header">
+        <i class="fa-solid fa-shield-halved rich-header-icon color-blue"></i>
+        <div>
+          <h3 class="rich-title">Secure File Management System</h3>
+          <p class="rich-subtitle">Deep dive & backend architecture</p>
+        </div>
+      </div>
+      <div class="about-desc">
+        A backend-driven folder structures and file repository interface featuring secure user authentication, folder sharing, and encrypted uploads.
+      </div>
+      <div class="about-info-grid">
+        <div class="info-bubble">
+          <span class="info-lbl">Backend Framework</span>
+          <span class="info-val">Spring Boot 3+ (Java)</span>
+        </div>
+        <div class="info-bubble">
+          <span class="info-lbl">Key Tech Stack</span>
+          <span class="info-val">Spring Security, JPA, SQL</span>
+        </div>
+      </div>
+      <div class="achievements-section">
+        <h4 class="sub-section-title"><i class="fa-solid fa-server"></i> Architectural Highlights</h4>
+        <ul class="bullet-list">
+          <li><strong>Secure Auth Controls:</strong> Built authorization filters to validate endpoints and ensure users can only access their personal directory files.</li>
+          <li><strong>Storage Layer:</strong> Implemented local and cloud mappings for dynamic file streaming (download/upload) without locking system CPU loops.</li>
+          <li><strong>User Dashboard:</strong> Added frontend dynamic rendering to manage folders, upload drag-and-drop actions, and stream pdf/images.</li>
+        </ul>
+      </div>
+      <div class="proj-actions-row" style="margin-top: 15px;">
+        <a href="https://github.com/rsamuel1729-png/file-management-system-springboot" target="_blank" rel="noopener noreferrer" class="proj-action-btn" style="flex-grow: 1; text-align: center; justify-content: center;">
+          <i class="fa-brands fa-github"></i> Repository
+        </a>
+        <a href="https://file-management-system-springboot-production.up.railway.app/" target="_blank" rel="noopener noreferrer" class="proj-action-btn" style="flex-grow: 1; text-align: center; justify-content: center;">
+          <i class="fa-solid fa-up-right-from-square"></i> Live Demo
+        </a>
+      </div>
+    </div>
+  </template>
+
+  <!-- Certifications Template -->
+  <template id="tpl-certifications">
+    <div class="card-rich-content max-width-large">
+      <div class="rich-header">
+        <i class="fa-solid fa-certificate rich-header-icon color-yellow"></i>
+        <div>
+          <h3 class="rich-title">Certifications</h3>
+          <p class="rich-subtitle">Academic training courses completed</p>
+        </div>
+      </div>
+      
+      <div class="certs-list">
+        
+        <div class="cert-row">
+          <div class="cert-img-thumb zoom-trigger" data-img-src="assets/cert_industry4.png">
+            <img src="assets/cert_industry4.png" alt="Industry 4.0">
+            <div class="thumb-overlay"><i class="fa-solid fa-expand"></i></div>
+          </div>
+          <div class="cert-text-info">
+            <span class="cert-issuer-badge">NPTEL | IIT Kharagpur</span>
+            <h4 class="cert-name-label">Introduction to Industry 4.0 and Industrial Internet of Things</h4>
+            <div class="cert-meta-score">Score: 82% (Elite) &bull; Jan - Apr 2026</div>
+          </div>
+        </div>
+
+        <div class="cert-row">
+          <div class="cert-img-thumb zoom-trigger" data-img-src="assets/cert_iot.png">
+            <img src="assets/cert_iot.png" alt="IoT">
+            <div class="thumb-overlay"><i class="fa-solid fa-expand"></i></div>
+          </div>
+          <div class="cert-text-info">
+            <span class="cert-issuer-badge">NPTEL | IIT Kharagpur</span>
+            <h4 class="cert-name-label">Introduction to Internet of Things</h4>
+            <div class="cert-meta-score">Score: 81% (Elite) &bull; Jul - Oct 2025</div>
+          </div>
+        </div>
+
+        <div class="cert-row">
+          <div class="cert-img-thumb zoom-trigger" data-img-src="assets/cert_competitive.png">
+            <img src="assets/cert_competitive.png" alt="Competitive Programming">
+            <div class="thumb-overlay"><i class="fa-solid fa-expand"></i></div>
+          </div>
+          <div class="cert-text-info">
+            <span class="cert-issuer-badge">NPTEL | IIT Gandhinagar</span>
+            <h4 class="cert-name-label">Getting Started with Competitive Programming</h4>
+            <div class="cert-meta-score">Score: 67% (Elite) &bull; Jan - Apr 2026</div>
+          </div>
+        </div>
+
+        <div class="cert-row">
+          <div class="cert-img-thumb zoom-trigger" data-img-src="assets/cert_python.png">
+            <img src="assets/cert_python.png" alt="Python Joy">
+            <div class="thumb-overlay"><i class="fa-solid fa-expand"></i></div>
+          </div>
+          <div class="cert-text-info">
+            <span class="cert-issuer-badge">NPTEL | IIT Madras</span>
+            <h4 class="cert-name-label">The Joy of Computing using Python</h4>
+            <div class="cert-meta-score">Score: 65% (Elite) &bull; Jan - Apr 2025</div>
+          </div>
+        </div>
+
+        <div class="cert-row">
+          <div class="cert-img-thumb zoom-trigger" data-img-src="assets/cert_hackathon.png">
+            <img src="assets/cert_hackathon.png" alt="Hackathon">
+            <div class="thumb-overlay"><i class="fa-solid fa-expand"></i></div>
+          </div>
+          <div class="cert-text-info">
+            <span class="cert-issuer-badge">Tutedude</span>
+            <h4 class="cert-name-label">Web Development Hackathon (48-Hour Web Challenge)</h4>
+            <div class="cert-meta-score">Participation &bull; July 25 - 27, 2025</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </template>
+
+  <!-- Resume Template -->
+  <template id="tpl-resume">
+    <div class="card-rich-content">
+      <div class="rich-header">
+        <i class="fa-solid fa-file-pdf rich-header-icon color-orange"></i>
+        <div>
+          <h3 class="rich-title">Resume Preview</h3>
+          <p class="rich-subtitle">Click the preview image to expand in fullscreen</p>
+        </div>
+      </div>
+      
+      <div class="resume-preview-container">
+        <div class="resume-thumb zoom-trigger" data-img-src="assets/resume_preview.png">
+          <img src="assets/resume_preview.png" alt="Samuel R Resume Screenshot">
+          <div class="resume-thumb-overlay">
+            <i class="fa-solid fa-magnifying-glass-plus"></i> Expand
+          </div>
+        </div>
+      </div>
+
+      <div class="resume-actions-grid">
+        <a href="assets/resume.pdf" class="btn btn-primary btn-sm" download="Samuel_R_Resume.pdf">
+          <i class="fa-solid fa-download"></i> Download PDF
+        </a>
+        <a href="assets/resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+          <i class="fa-solid fa-up-right-from-square"></i> Open in New Tab
+        </a>
+      </div>
+    </div>
+  </template>
+
+  <!-- Contact Template -->
+  <template id="tpl-contact">
+    <div class="card-rich-content">
+      <div class="rich-header">
+        <i class="fa-solid fa-envelope-open-text rich-header-icon color-purple"></i>
+        <div>
+          <h3 class="rich-title">Get In Touch</h3>
+          <p class="rich-subtitle">Send a message to Samuel's inbox</p>
+        </div>
+      </div>
+      
+      <div class="contact-details-chips">
+        <div class="contact-det"><i class="fa-solid fa-phone color-cyan"></i> <a href="tel:+917603837694">+91 7603837694</a></div>
+        <div class="contact-det"><i class="fa-solid fa-envelope color-purple"></i> <a href="mailto:samuelxxx1207@gmail.com">samuelxxx1207@gmail.com</a></div>
+      </div>
+
+      <div class="inline-contact-wrapper">
+        <form class="inline-contact-form" id="inline-contact-form">
+          <div class="inline-status" id="inline-form-status"></div>
+          
+          <div class="inline-form-group">
+            <input type="text" id="inline-name" class="inline-input" placeholder="Your Name" required>
+          </div>
+          
+          <div class="inline-form-group">
+            <input type="email" id="inline-email" class="inline-input" placeholder="Email Address" required>
+          </div>
+          
+          <div class="inline-form-group">
+            <textarea id="inline-message" class="inline-input" placeholder="Write your message here..." rows="3" required></textarea>
+          </div>
+          
+          <button type="submit" class="btn btn-primary btn-sm" id="inline-submit-btn" style="width: 100%;">
+            Send Message <i class="fa-solid fa-paper-plane"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+  </template>
+
+  <!-- Unknown Query Template -->
+  <template id="tpl-unknown">
+    <div class="unknown-message-content">
+      <p>Hmm, I didn't quite catch that. You can type one of the keywords below, or click any chip in the menu!</p>
+      <div class="help-keywords">
+        <span class="kw-tag">about</span>
+        <span class="kw-tag">skills</span>
+        <span class="kw-tag">projects</span>
+        <span class="kw-tag">certifications</span>
+        <span class="kw-tag">resume</span>
+        <span class="kw-tag">contact</span>
+      </div>
+    </div>
+  </template>
+
+  <!-- --- JAVASCRIPT --- -->
+  <script src="index.js?v=1.1"></script>
+</body>
+</html>
